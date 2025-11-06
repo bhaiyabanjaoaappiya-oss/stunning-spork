@@ -1,0 +1,20 @@
+name: Run macOS Setup Script
+
+on:
+  workflow_dispatch:
+
+jobs:
+  setup:
+    runs-on: macos-latest
+    env:
+      TAILSCALE_AUTHKEY: ${{ secrets.TAILSCALE_AUTHKEY }}
+      VNC_PASSWORD: runner
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Make setup script executable
+        run: chmod +x ./setup-macos-tailscale-novnc.sh
+
+      - name: Run setup script
+        run: sudo ./setup-macos-tailscale-novnc.sh
